@@ -1,0 +1,245 @@
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+
+  .register-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+
+    mat-card-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 30px;
+
+      .register-title {
+        font-size: 28px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+      }
+
+      mat-card-subtitle {
+        font-size: 14px;
+        color: #666;
+      }
+    }
+
+    mat-card-content {
+      padding: 0 20px 20px;
+
+      .register-form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .full-width {
+          width: 100%;
+        }
+
+        mat-form-field {
+          ::ng-deep {
+            .mat-form-field-wrapper {
+              padding-bottom: 0;
+            }
+
+            .mat-form-field-appearance-outline .mat-form-field-outline {
+              color: rgba(0, 0, 0, 0.12);
+            }
+
+            .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+              color: #667eea;
+            }
+
+            .mat-icon {
+              color: #666;
+            }
+
+            .mat-hint {
+              font-size: 12px;
+              color: #999;
+            }
+          }
+        }
+
+        .terms-section {
+          margin: 8px 0;
+
+          .terms-text {
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+
+            .link {
+              color: #667eea;
+              text-decoration: none;
+              font-weight: 500;
+              transition: color 0.3s ease;
+
+              &:hover {
+                color: #764ba2;
+                text-decoration: underline;
+              }
+            }
+          }
+        }
+
+        .submit-btn {
+          height: 48px;
+          margin-top: 16px;
+          font-size: 16px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          border-radius: 8px;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          transition: all 0.3s ease;
+
+          &:hover:not([disabled]) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+          }
+
+          &:disabled {
+            opacity: 0.6;
+          }
+
+          .button-spinner {
+            margin: 0 auto;
+
+            ::ng-deep circle {
+              stroke: white;
+            }
+          }
+        }
+
+        .login-link {
+          text-align: center;
+          margin-top: 20px;
+          font-size: 14px;
+          color: #666;
+
+          .link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+
+            &:hover {
+              color: #764ba2;
+              text-decoration: underline;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Password Strength Indicator (Optional Enhancement)
+.password-strength {
+  margin-top: -8px;
+  margin-bottom: 16px;
+
+  .strength-meter {
+    height: 4px;
+    background-color: #e0e0e0;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 8px;
+
+    .strength-meter-fill {
+      height: 100%;
+      transition: all 0.3s ease;
+
+      &.weak {
+        width: 33%;
+        background-color: #f44336;
+      }
+
+      &.medium {
+        width: 66%;
+        background-color: #ff9800;
+      }
+
+      &.strong {
+        width: 100%;
+        background-color: #4caf50;
+      }
+    }
+  }
+
+  .strength-text {
+    font-size: 12px;
+    font-weight: 500;
+
+    &.weak {
+      color: #f44336;
+    }
+
+    &.medium {
+      color: #ff9800;
+    }
+
+    &.strong {
+      color: #4caf50;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 600px) {
+  .register-container {
+    padding: 10px;
+
+    .register-card {
+      padding: 15px;
+
+      mat-card-header {
+        margin-bottom: 20px;
+
+        .register-title {
+          font-size: 24px;
+        }
+      }
+
+      mat-card-content {
+        padding: 0 10px 15px;
+
+        .register-form {
+          gap: 12px;
+        }
+      }
+    }
+  }
+}
+
+// Snackbar Styles (Add to global styles.scss if not already added)
+::ng-deep {
+  .success-snackbar {
+    background-color: #4caf50 !important;
+    color: white !important;
+
+    .mat-simple-snackbar-action {
+      color: white !important;
+    }
+  }
+
+  .error-snackbar {
+    background-color: #f44336 !important;
+    color: white !important;
+
+    .mat-simple-snackbar-action {
+      color: white !important;
+    }
+  }
+}
