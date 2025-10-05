@@ -2,10 +2,12 @@ import { Injectable } from '@angular/core';
 import {BehaviorSubject, Observable} from "rxjs";
 import {tap} from 'rxjs/operators'
 import {HttpClient, HttpHeaders} from "@angular/common/http";
+import {UserStorageService} from "./user-storage.service";
 export interface AuthResponse {
   token: string;
   email: string;
   message?: string;
+  role: string;
 }
 
 export interface RegisterData {
@@ -28,21 +30,8 @@ export class AuthService {
   public currentUser!: Observable<string | null>;
 
 
-  constructor(private http: HttpClient) {
-    this.initializeAuth()
-  }
-
-  private initializeAuth(): void {
-    try {
-      const storedUser = localStorage.getItem('currentUser');
-      const user = storedUser ? JSON.parse(storedUser) : null;
-      this.currentUserSubject = new BehaviorSubject<string | null>(user);
-      this.currentUser = this.currentUserSubject.asObservable();
-    } catch (error) {
-      console.error('Error initializing auth:', error);
-      this.currentUserSubject = new BehaviorSubject<string | null>(null);
-      this.currentUser = this.currentUserSubject.asObservable();
-    }
+  constructor(private http: HttpClient,
+              private storageService: UserStorageService) {
   }
 
   public get currentUserValue(): string | null {
@@ -53,7 +42,7 @@ export class AuthService {
     return this.http.post<AuthResponse>(`${this.apiUrl}/register`, data).pipe(
       tap(response => {
         if (response.token) {
-          this.storeAuthData(response);
+          this.storageService.storeAuthData(response);
         }
       })
     );
@@ -63,38 +52,23 @@ export class AuthService {
     return this.http.post<AuthResponse>(`${this.apiUrl}/login`, data).pipe(
       tap(response => {
         if (response.token) {
-          this.storeAuthData(response);
+          this.storageService.storeAuthData(response);
         }
       })
     );
   }
 
-  logout(): void {
-    localStorage.removeItem('token');
-    localStorage.removeItem('currentUser');
-    this.currentUserSubject.next(null);
-  }
-
   isAuthenticated(): boolean {
-    const token = this.getToken();
+    const token = UserStorageService.getToken();
     return !!token;
   }
 
-  getToken(): string | null {
-    return localStorage.getItem('token');
-  }
-
   getAuthHeaders(): HttpHeaders {
-    const token = this.getToken();
+    const token = UserStorageService.getToken();
     return new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${token}`
     });
   }
 
-  private storeAuthData(response: AuthResponse): void {
-    localStorage.setItem('token', response.token);
-    localStorage.setItem('currentUser', JSON.stringify(response.email));
-    this.currentUserSubject.next(response.email);
-  }
 }

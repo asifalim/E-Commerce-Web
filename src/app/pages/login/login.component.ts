@@ -15,6 +15,7 @@ import {MatButton, MatIconButton} from "@angular/material/button";
 import {Router, RouterLink} from "@angular/router";
 import {AuthService} from "../security/auth.service";
 import {NgIf} from "@angular/common";
+import {UserStorageService} from "../security/user-storage.service";
 
 @Component({
   selector: 'app-login',
@@ -48,7 +49,8 @@ export class LoginComponent implements OnInit{
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private storageService: UserStorageService
   ) {}
 
   ngOnInit(): void {
@@ -101,7 +103,8 @@ export class LoginComponent implements OnInit{
     this.authService.login(loginData).subscribe({
       next: (response) => {
         this.loading = false;
-        this.router.navigate(['/customer']);
+        if(UserStorageService.isAdminLoggedIn())this.router.navigate(['admin/dashboard']);
+        else if(UserStorageService.isCustomerLoggedIn())this.router.navigate(['customer/dashboard']);
       },
       error: (error) => {
         this.loading = false;
