@@ -4,6 +4,7 @@ import {tap} from 'rxjs/operators'
 import {HttpClient, HttpHeaders} from "@angular/common/http";
 import {UserStorageService} from "./user-storage.service";
 export interface AuthResponse {
+  id: number;
   token: string;
   email: string;
   message?: string;

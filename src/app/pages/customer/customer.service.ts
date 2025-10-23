@@ -24,6 +24,16 @@ export class CustomerService {
     });
   }
 
+  addToCart(productId: number):Observable<any>{
+    const addProductInCartDto = {
+      userId : Number(UserStorageService.getUserId()),
+      productId: productId
+    }
+    return this.http.post<any>(this.apiUrl + '/cart', addProductInCartDto, {
+      headers: this.createAuthorizationHeader(),
+    });
+  }
+
   private createAuthorizationHeader(): HttpHeaders{
     return new HttpHeaders().set(
       'Authorization', 'Bearer ' + UserStorageService.getToken()

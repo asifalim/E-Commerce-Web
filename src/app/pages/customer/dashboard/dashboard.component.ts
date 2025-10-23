@@ -7,6 +7,7 @@ import {MatFormField, MatLabel} from "@angular/material/form-field";
 import {MatIcon} from "@angular/material/icon";
 import {MatInput} from "@angular/material/input";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
+import {MatSnackBar} from "@angular/material/snack-bar";
 
 @Component({
   selector: 'app-dashboard',
@@ -32,7 +33,8 @@ export class DashboardComponent implements OnInit{
   filteredProducts: any = [];
   searchText = '';
 
-  constructor(private customerService: CustomerService) {
+  constructor(private customerService: CustomerService,
+              private snackBar: MatSnackBar) {
   }
 
     ngOnInit(): void {
@@ -64,6 +66,12 @@ export class DashboardComponent implements OnInit{
   }
 
   addToCart(id: number){
-
+      this.customerService.addToCart(id).subscribe(res => {
+        if(res.body){
+          this.snackBar.open("Product added to cart successfully", 'close', {
+            duration: 2000
+          });
+        }
+      })
   }
 }

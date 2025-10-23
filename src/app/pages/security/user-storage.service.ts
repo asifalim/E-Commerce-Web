@@ -14,7 +14,8 @@ export class UserStorageService {
 
   public storeAuthData(response: AuthResponse): void {
     localStorage.setItem('token', response.token);
-    localStorage.setItem('currentUser', (response.role));
+    localStorage.setItem('currentUser', response.role);
+    localStorage.setItem('userId', String(response.id));
   }
 
   static getUser():any{
@@ -23,6 +24,10 @@ export class UserStorageService {
 
   static getUserRole():any{
     return this.getUser() != null ? this.getUser() : '';
+  }
+
+  static getUserId():any{
+    return localStorage.getItem('userId');
   }
 
   static isAdminLoggedIn(): boolean{
